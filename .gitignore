@@ -1,0 +1,17 @@
+**
+
+!.git*
+!README*
+
+!/defaults/
+!/defaults/main.yaml
+
+!/handlers/
+!/handlers/main.yaml
+
+!/tasks/
+!/tasks/main.yaml
+
+!/tasks/daemon_reexec.yaml
+!/tasks/daemon_reload.yaml
+!/tasks/package_facts.yaml

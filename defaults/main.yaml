@@ -1,0 +1,9 @@
+---
+systemd_package_name: >-
+  {% if ansible_os_family == 'Gentoo' %}
+    sys-apps/systemd
+  {% else %}
+    systemd
+  {% endif %}
+systemd_package_install: false
+systemd_package_upgrade: false

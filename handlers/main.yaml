@@ -1,0 +1,9 @@
+---
+- name: "systemd:daemon_reexec"
+  ansible.builtin.include_tasks: "daemon_reexec.yaml"
+
+- name: "systemd:daemon_reload"
+  ansible.builtin.include_tasks: "daemon_reload.yaml"
+
+- name: "systemd:package_facts"
+  ansible.builtin.include_tasks: "package_facts.yaml"

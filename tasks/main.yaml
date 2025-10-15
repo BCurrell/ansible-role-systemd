@@ -1,0 +1,23 @@
+---
+- name: "systemd:package_facts"
+  ansible.builtin.include_tasks: "package_facts.yaml"
+
+- name: "systemd:not_installed"
+  ansible.builtin.meta: "end_host"
+  when:
+    # Package is not installed
+    - "systemd_package_name not in ansible_facts.packages"
+    # Package should not be installed by role
+    - "not systemd_package_install"
+
+- name: "systemd:install_upgrade"
+  ansible.builtin.package:
+    name: "{{ systemd_package_name }}"
+    state: "{{ 'latest' if systemd_package_upgrade else 'present' }}"
+  when: "systemd_package_install or systemd_package_upgrade"
+  notify:
+    - "systemd:package_facts"
+    - "systemd:daemon_reexec"
+
+- name: "systemd:flush_handlers"
+  ansible.builtin.meta: "flush_handlers"

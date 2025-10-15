@@ -1,0 +1,4 @@
+---
+- name: "systemd:daemon_reexec"
+  ansible.builtin.systemd_service:
+    daemon_reexec: true
